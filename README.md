@@ -1,6 +1,8 @@
 # 沪郊乡音辞典 · 静态网页版
 
-把「沪郊乡音」微信小程序 **2.3.1** 版本整理成一个可以部署在 GitHub Pages 的 React 静态网站。所有查字、查词、变调与接龙功能都在浏览器本地完成，不需要数据库或后端。
+把「沪郊乡音」微信小程序 **2.3.1** 版本整理成一个可以部署在 GitHub Pages 的 React 静态网站。
+
+> 本仓库根目录就是网页本身（相当于完整项目里的 `web/`），下面的命令直接在仓库根目录运行，不要再 `cd web`。所有查字、查词、变调与接龙功能都在浏览器本地完成，不需要数据库或后端。
 
 - 字音库：**46,481** 条，覆盖 11 个方言点
 - 词条库：**146,109** 条，294 种来源
@@ -23,7 +25,6 @@
 ## 本地运行
 
 ```bash
-cd web
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # 产出 dist/
@@ -86,7 +87,6 @@ GitHub 单文件限制 100 MB，本仓库最大分块约 5.9 MB，可以直接�
 ### 方式一：`web/` 作为仓库根目录（推荐）
 
 ```bash
-cd web
 git init
 git add .
 git commit -m "沪郊乡音辞典静态版"
@@ -188,7 +188,7 @@ python3 scripts/build-font-slices.py
 ## 目录
 
 ```
-web/
+./
 ├── public/
 │   ├── data/            # JSONL + .jsonl.gz + meta/tone-maps/about
 │   ├── favicon.svg

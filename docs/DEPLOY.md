@@ -2,16 +2,17 @@
 
 站点是纯静态 React 页面，使用 HashRouter 和相对路径 `base: './'`，所以部署在 `https://<用户名>.github.io/<仓库名>/` 这样的子路径也能直接工作，不需要改仓库名。
 
+> 本仓库根目录就是网页本身，对应下面的 **方案 B**；工作流是 `.github/workflows/deploy.yml`。如果使用完整 `develop/` 项目，才看方案 A。
+
 先确认本地能构建：
 
 ```bash
-cd web
 npm install
 npm run build
 npm run preview
 ```
 
-构建产物在 `web/dist/`。不要提交 `node_modules/` 和 `dist/`。
+构建产物在 `dist/`。不要提交 `node_modules/` 和 `dist/`。
 
 ## 提交哪些文件
 
@@ -157,8 +158,9 @@ git push
 3. Pages 的 Source 同样选择 **GitHub Actions**；
 4. 推送 `main` 后工作流会构建根目录并发布。
 
+> 本仓库已经初始化过 Git，也已经有 `.github/workflows/deploy.yml`；正常情况下不需要再 `git init`，只需要提交并 push。下面是给全新目录参考的完整命令。
+
 ```bash
-cd web
 git init
 git add .
 git commit -m "feat: 沪郊乡音辞典静态站"
@@ -169,7 +171,7 @@ git push -u origin main
 
 这种方案的注意点：
 
-- `web/` 里已经有生成好的 `public/data/`，可以直接部署；
+- 本仓库已经有生成好的 `public/data/`，可以直接部署；
 - 但 `npm run data` 需要 `../data`，单独把 `web/` 作为仓库时无法直接运行；请在完整项目里生成数据，再把 `web/public/data/` 一起提交；
 - 以后更新数据时，不要只改 `public/data/*.jsonl` 而忘记更新 `meta.json`，推荐仍从完整项目运行 `npm run data`。
 
