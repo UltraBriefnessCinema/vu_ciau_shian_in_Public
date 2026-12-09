@@ -1,0 +1,27 @@
+{
+  "name": "hujiao-xiangyin-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "沪郊乡音辞典 · 静态网页版",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "data": "node scripts/build-data.mjs",
+    "fonts": "python3 scripts/build-font-slices.py",
+    "test:smoke": "node scripts/smoke.mjs",
+    "deploy": "npm run build && gh-pages -d dist"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "gh-pages": "^6.3.0",
+    "playwright-core": "^1.65.2",
+    "vite": "^7.3.8"
+  }
+}
