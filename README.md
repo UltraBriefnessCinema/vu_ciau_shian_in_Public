@@ -23,7 +23,6 @@
 ## 本地运行
 
 ```bash
-cd web
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # 产出 dist/
@@ -86,7 +85,6 @@ GitHub 单文件限制 100 MB，本仓库最大分块约 5.9 MB，可以直接�
 ### 方式一：`web/` 作为仓库根目录（推荐）
 
 ```bash
-cd web
 git init
 git add .
 git commit -m "沪郊乡音辞典静态版"
@@ -181,7 +179,7 @@ python3 scripts/build-font-slices.py
 
 ## 致谢
 
-- 小程序作者：松江小昆山·谷水道人
+- 小程序作者：松江小昆山·谷水
 - 录入整理、造字、发音、界面与程序：见站点「关于」页
 - 微信公众号：沪郊乡音
 
